@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infosys L3 DSA Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: #1e1e2e;
+    --amber: #f5a623;
+    --amber-dim: #c47d10;
+    --amber-glow: rgba(245, 166, 35, 0.12);
+    --red: #ff4d6d;
+    --green: #39d98a;
+    --blue: #4da6ff;
+    --purple: #b57aff;
+    --cyan: #00e5ff;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --tag-bg: rgba(245,166,35,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .header-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--amber);
+    border: 1px solid var(--amber-dim);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    background: var(--amber-glow);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  h1 span { color: var(--amber); }
+  .header-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  /* Phase cards */
+  .phase {
+    margin-bottom: 40px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .phase:nth-child(2) { animation-delay: 0.1s; }
+  .phase:nth-child(3) { animation-delay: 0.15s; }
+  .phase:nth-child(4) { animation-delay: 0.2s; }
+  .phase:nth-child(5) { animation-delay: 0.25s; }
+  .phase:nth-child(6) { animation-delay: 0.3s; }
+  .phase:nth-child(7) { animation-delay: 0.35s; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--amber);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .phase-num.l1 { background: var(--green); }
+  .phase-num.l2 { background: var(--blue); }
+  .phase-num.l3 { background: var(--amber); }
+  .phase-num.bonus { background: var(--purple); }
+  .phase-num.prep { background: var(--cyan); color: #000; }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .phase-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  /* Topic grid */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--amber));
+    opacity: 0.7;
+  }
+  .topic-card:hover {
+    border-color: var(--card-accent, var(--amber));
+    background: var(--surface2);
+  }
+
+  .topic-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-name .icon { font-size: 16px; }
+
+  .concept-list, .problem-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+  .concept-list li, .problem-list li {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .concept-list li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--card-accent, var(--amber));
+  }
+  .problem-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    color: var(--card-accent, var(--amber));
+    top: 4px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--amber));
+    margin-top: 10px;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  /* Complexity badge */
+  .complexity {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .easy   { background: rgba(57,217,138,0.15); color: var(--green); }
+  .medium { background: rgba(77,166,255,0.15); color: var(--blue); }
+  .hard   { background: rgba(255,77,109,0.15); color: var(--red); }
+  .extreme{ background: rgba(181,122,255,0.15); color: var(--purple); }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: var(--border);
+    height: 3px;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--card-accent, var(--amber));
+    opacity: 0.5;
+  }
+
+  /* Tip box */
+  .tip-box {
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--amber);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box .icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  /* Timeline connector */
+  .timeline-connector {
+    display: flex;
+    justify-content: center;
+    margin: 6px 0;
+  }
+  .timeline-connector span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* Summary row */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* Colors per phase */
+  .green-phase  .topic-card { --card-accent: var(--green);  }
+  .blue-phase   .topic-card { --card-accent: var(--blue);   }
+  .amber-phase  .topic-card { --card-accent: var(--amber);  }
+  .purple-phase .topic-card { --card-accent: var(--purple); }
+  .red-phase    .topic-card { --card-accent: var(--red);    }
+  .cyan-phase   .topic-card { --card-accent: var(--cyan);   }
+
+  .green-phase  .phase-title { color: var(--green);  }
+  .blue-phase   .phase-title { color: var(--blue);   }
+  .amber-phase  .phase-title { color: var(--amber);  }
+  .purple-phase .phase-title { color: var(--purple); }
+  .red-phase    .phase-title { color: var(--red);    }
+  .cyan-phase   .phase-title { color: var(--cyan);   }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">🎯 Target: Infosys L3 · 21 LPA</div>
+    <h1>Complete DSA &<br><span>Coding Roadmap</span></h1>
+    <p class="header-sub">Every concept from basics to extreme level — nothing skipped</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="summary-row">
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">PHASES</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">35+</div>
+      <div class="stat-label">TOPICS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">PROBLEM TYPES</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8–12</div>
+      <div class="stat-label">WEEKS PLAN</div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────── PHASE 0 ─────────────────────────── -->
+  <div class="phase green-phase">
+    <div class="phase-header">
+      <span class="phase-num l1">PHASE 0</span>
+      <h2 class="phase-title">Python Foundation & Weapon Setup</h2>
+      <span class="phase-desc">Week 1</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🐍</span>Python Core Data Structures</div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>List — append, pop, insert, slicing, copy</li>
+          <li>Tuple — immutable, packing/unpacking</li>
+          <li>Dictionary — keys(), values(), items(), get(), defaultdict</li>
+          <li>Set — add, discard, union, intersection, difference</li>
+          <li>String — immutable, methods, f-strings</li>
+          <li>Deque (collections.deque) — popleft, appendleft</li>
+          <li>Counter (collections.Counter)</li>
+          <li>heapq — heappush, heappop, nlargest, nsmallest</li>
+          <li>OrderedDict, namedtuple</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">⚡</span>Built-ins & Tricks</div>
+        <div class="section-label">Must Know</div>
+        <ul class="concept-list">
+          <li>sum(), max(), min(), abs(), pow(), round()</li>
+          <li>sorted() with key=lambda, reverse=True</li>
+          <li>enumerate(), zip(), map(), filter()</li>
+          <li>range(), reversed(), any(), all()</li>
+          <li>List/dict/set comprehensions</li>
+          <li>Ternary: x if cond else y</li>
+          <li>Unpacking: a, *b, c = arr</li>
+          <li>math module: gcd, lcm, sqrt, ceil, floor, log</li>
+          <li>itertools: combinations, permutations, product</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📥</span>Fast Input / Output</div>
+        <div class="section-label">Competitive Practice</div>
+        <ul class="concept-list">
+          <li>input().split() — single line multi values</li>
+          <li>map(int, input().split()) — parse integers</li>
+          <li>sys.stdin.readline() — faster reads</li>
+          <li>sys.stdout.write() — faster output</li>
+          <li>Reading matrix: [list(map(int, input().split())) for _ in range(n)]</li>
+          <li>print(*arr) — space-separated output</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔢</span>Time & Space Complexity</div>
+        <div class="section-label">Theory (Non-Negotiable)</div>
+        <ul class="concept-list">
+          <li>Big-O: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)</li>
+          <li>Best / Average / Worst case</li>
+          <li>Space complexity of recursion stack</li>
+          <li>Recognizing when to optimize: n≤10⁶ → O(n log n) max</li>
+          <li>Amortized analysis (for dynamic arrays)</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="icon">💡</span>
+      <span>Master Python built-ins so they become muscle memory. In contests every second counts. Practice 10 warm-up problems on HackerRank/LeetCode easy just using these tools.</span>
+    </div>
+  </div>
+
+  <div class="timeline-connector"><span>↓ ↓ ↓</span></div>
+
+  <!-- ─────────────────────────── PHASE 1 ─────────────────────────── -->
+  <div class="phase blue-phase">
+    <div class="phase-header">
+      <span class="phase-num l2">PHASE 1</span>
+      <h2 class="phase-title">Core Problem Patterns — L1 Level</h2>
+      <span class="phase-desc">Week 2–3</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📦</span>Arrays & Sorting <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Bubble, Selection, Insertion sort (understand, not implement)</li>
+          <li>Merge Sort — divide & conquer, stable sort</li>
+          <li>Quick Sort — partition, pivot selection</li>
+          <li>Counting Sort, Radix Sort — O(n) sorts</li>
+          <li>Custom comparator sorting</li>
+          <li>Prefix Sum: prefix[i] = prefix[i-1] + arr[i]</li>
+          <li>Suffix Sum, Prefix Max/Min</li>
+          <li>Kadane's Algorithm — max subarray sum</li>
+          <li>Dutch National Flag — 3-way partition</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Max Profit (Buy/Sell Stock)</li>
+          <li>Merge Intervals</li>
+          <li>Find Pair with Target Sum</li>
+          <li>Rearrange Positives & Negatives</li>
+          <li>Product of Array Except Self</li>
+          <li>Longest Consecutive Sequence</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🗺️</span>Hashing <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Hash Map (dict): O(1) average insert/lookup</li>
+          <li>Hash Set: O(1) membership</li>
+          <li>Frequency counting pattern</li>
+          <li>Collision handling (conceptual)</li>
+          <li>Anagram detection via hash</li>
+          <li>Complement pattern (Two Sum trick)</li>
+          <li>Rolling hash (Rabin-Karp idea)</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Two Sum / Four Sum</li>
+          <li>Most Frequent Element</li>
+          <li>Duplicate Detection</li>
+          <li>Subarray Sum Equals K</li>
+          <li>Group Anagrams</li>
+          <li>Longest Subarray with 0 Sum</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📝</span>Strings <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>String immutability & slicing</li>
+          <li>Palindrome check — two pointer</li>
+          <li>Frequency count with array[26]</li>
+          <li>ASCII manipulation: ord(), chr()</li>
+          <li>String hashing (for fast compare)</li>
+          <li>Naive pattern matching O(nm)</li>
+          <li>KMP Algorithm — O(n+m) matching</li>
+          <li>Z-Algorithm for pattern search</li>
+          <li>Rabin-Karp rolling hash</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Valid Anagram / Group Anagrams</li>
+          <li>Longest Substring Without Repeat</li>
+          <li>Reverse Words in String</li>
+          <li>Longest Palindromic Substring</li>
+          <li>Count & Say</li>
+          <li>Minimum Window Substring</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🏹</span>Two Pointers <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Left-Right pointer convergence</li>
+          <li>Same-direction fast/slow pointer</li>
+          <li>Container with most water pattern</li>
+          <li>Sorted array operations</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>3Sum, 4Sum</li>
+          <li>Container with Most Water</li>
+          <li>Remove Duplicates from Sorted Array</li>
+          <li>Trapping Rain Water (two pointer version)</li>
+          <li>Minimum Size Subarray Sum</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🪟</span>Sliding Window <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Fixed-size window</li>
+          <li>Variable-size window (expand/shrink)</li>
+          <li>Window with frequency map</li>
+          <li>Monotonic deque in window</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Max Sum Subarray of Size K</li>
+          <li>Longest Substring with K Distinct Chars</li>
+          <li>Minimum Window Substring</li>
+          <li>Sliding Window Maximum (Deque)</li>
+          <li>Fruit Into Baskets</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🤑</span>Greedy <span class="complexity easy">EASY</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Local optimum → Global optimum</li>
+          <li>Proving greedy correctness (exchange argument)</li>
+          <li>Interval scheduling / Activity selection</li>
+          <li>Fractional Knapsack</li>
+          <li>Job sequencing with deadlines</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Activity Selection Problem</li>
+          <li>Jump Game I & II</li>
+          <li>Assign Cookies</li>
+          <li>Minimum Platforms / Meeting Rooms</li>
+          <li>Huffman Encoding (concept)</li>
+          <li>Gas Station</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="timeline-connector"><span>↓ ↓ ↓</span></div>
+
+  <!-- ─────────────────────────── PHASE 2 ─────────────────────────── -->
+  <div class="phase amber-phase">
+    <div class="phase-header">
+      <span class="phase-num l3">PHASE 2</span>
+      <h2 class="phase-title">Recursion, Linked Lists & Stack/Queue — L2 Level</h2>
+      <span class="phase-desc">Week 3–5</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔁</span>Recursion & Backtracking <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Base case + Recursive case</li>
+          <li>Call stack mental model</li>
+          <li>Tail recursion</li>
+          <li>Memoization on recursive calls</li>
+          <li>Backtracking: choose → explore → unchoose</li>
+          <li>Pruning to reduce search space</li>
+          <li>Generating subsets, permutations, combinations</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>N-Queens Problem</li>
+          <li>Sudoku Solver</li>
+          <li>Generate Parentheses</li>
+          <li>Subset Sum</li>
+          <li>Word Search in Grid</li>
+          <li>Rat in a Maze</li>
+          <li>Knight's Tour (concept)</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔗</span>Linked Lists <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Singly LL — Node, insert, delete, traverse</li>
+          <li>Doubly LL — prev/next pointers</li>
+          <li>Circular LL</li>
+          <li>Fast & slow pointer (Floyd's)</li>
+          <li>Reversal — iterative & recursive</li>
+          <li>Merge two sorted lists</li>
+          <li>Cycle detection & entry point</li>
+          <li>Finding middle node</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Reverse Linked List</li>
+          <li>Detect Cycle + Entry Point</li>
+          <li>Merge K Sorted Lists</li>
+          <li>LRU Cache (LL + HashMap)</li>
+          <li>Flatten Multilevel LL</li>
+          <li>Clone List with Random Pointer</li>
+          <li>Reorder List</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📚</span>Stack <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>LIFO principle, push/pop/peek</li>
+          <li>Monotonic stack (increasing/decreasing)</li>
+          <li>Stack for expression evaluation</li>
+          <li>Infix → Postfix → Prefix conversion</li>
+          <li>Stack simulation of recursion</li>
+          <li>Min Stack / Max Stack with O(1)</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Valid Parentheses</li>
+          <li>Largest Rectangle in Histogram</li>
+          <li>Trapping Rain Water (stack)</li>
+          <li>Next Greater Element</li>
+          <li>Daily Temperatures</li>
+          <li>Evaluate Reverse Polish Notation</li>
+          <li>Asteroid Collision</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🚦</span>Queue & Deque <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>FIFO principle</li>
+          <li>Circular Queue implementation</li>
+          <li>Deque (double-ended queue)</li>
+          <li>Priority Queue (heapq)</li>
+          <li>Monotonic Deque for sliding window</li>
+          <li>BFS uses Queue, DFS uses Stack</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Implement Queue using Stacks</li>
+          <li>First Non-Repeating Character in Stream</li>
+          <li>Sliding Window Maximum (Deque)</li>
+          <li>Task Scheduler</li>
+          <li>Design Circular Queue</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔍</span>Binary Search <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Classic binary search (find element)</li>
+          <li>Lower bound / Upper bound</li>
+          <li>Search in rotated sorted array</li>
+          <li>Binary search on answer (search-space BS)</li>
+          <li>Monotonic condition → BS on answer</li>
+          <li>Peak finding (mountain array)</li>
+          <li>Infinite/unknown size search</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Search in Rotated Sorted Array</li>
+          <li>Find Minimum in Rotated Array</li>
+          <li>Median of Two Sorted Arrays</li>
+          <li>Aggressive Cows / Book Allocation</li>
+          <li>Koko Eating Bananas</li>
+          <li>Capacity to Ship Packages</li>
+          <li>Find Peak Element</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔢</span>Math Essentials <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>GCD (Euclidean algorithm) & LCM</li>
+          <li>Sieve of Eratosthenes — primes up to N</li>
+          <li>Prime factorization</li>
+          <li>Modular arithmetic: (a+b)%m, (a*b)%m</li>
+          <li>Fast Power: a^b % m in O(log b)</li>
+          <li>Modular Inverse (Fermat's little theorem)</li>
+          <li>Combinatorics: nCr with DP/mod</li>
+          <li>Number theory: Euler's totient</li>
+          <li>Bit tricks: x & (x-1), x & -x</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Count Primes (Sieve)</li>
+          <li>Power Function mod p</li>
+          <li>Count Ways / Combinations mod</li>
+          <li>GCD of Array</li>
+          <li>Happy Number, Ugly Number</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="timeline-connector"><span>↓ ↓ ↓</span></div>
+
+  <!-- ─────────────────────────── PHASE 3 ─────────────────────────── -->
+  <div class="phase purple-phase">
+    <div class="phase-header">
+      <span class="phase-num l3">PHASE 3</span>
+      <h2 class="phase-title">Trees, Heaps & Graphs — L3 Core</h2>
+      <span class="phase-desc">Week 5–8</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🌳</span>Binary Trees <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Node structure, parent/left/right</li>
+          <li>Inorder / Preorder / Postorder (recursive & iterative)</li>
+          <li>Level Order BFS (queue)</li>
+          <li>Height, Diameter, Balance check</li>
+          <li>Lowest Common Ancestor (LCA)</li>
+          <li>Path sum problems</li>
+          <li>Serialize & Deserialize tree</li>
+          <li>Morris Traversal (O(1) space)</li>
+          <li>Views: Left, Right, Top, Bottom</li>
+          <li>Vertical Order Traversal</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Maximum Depth / Minimum Depth</li>
+          <li>Symmetric Tree / Same Tree</li>
+          <li>Binary Tree Max Path Sum</li>
+          <li>Zigzag Level Order Traversal</li>
+          <li>Construct BT from Inorder+Preorder</li>
+          <li>Count Nodes in Complete BT</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔍</span>Binary Search Tree <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>BST property: left &lt; root &lt; right</li>
+          <li>Insert, Delete, Search — O(h)</li>
+          <li>Inorder of BST = sorted array</li>
+          <li>Successor and Predecessor</li>
+          <li>Kth smallest/largest</li>
+          <li>BST Validation</li>
+          <li>Balanced BST (AVL concept)</li>
+          <li>BST to sorted doubly LL</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Validate BST</li>
+          <li>Kth Smallest Element in BST</li>
+          <li>BST Iterator</li>
+          <li>Recover BST (two swapped nodes)</li>
+          <li>Delete Node in BST</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">⛰️</span>Heap / Priority Queue <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Min Heap & Max Heap properties</li>
+          <li>Heapify up / down</li>
+          <li>heapq in Python (min-heap by default)</li>
+          <li>Max-heap trick: push negative values</li>
+          <li>K-way merge using heap</li>
+          <li>Heap for top-K problems</li>
+          <li>Lazy deletion pattern</li>
+          <li>Two heaps pattern (median stream)</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>K Largest Elements in Array</li>
+          <li>Merge K Sorted Arrays/Lists</li>
+          <li>Find Median from Data Stream</li>
+          <li>K Closest Points to Origin</li>
+          <li>Kth Largest in Stream</li>
+          <li>Task Scheduler (heap version)</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🕸️</span>Graph Traversal <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Adjacency List & Matrix representation</li>
+          <li>BFS — shortest path in unweighted graph</li>
+          <li>DFS — cycle detection, path finding</li>
+          <li>Connected components</li>
+          <li>Bipartite graph check</li>
+          <li>Directed vs Undirected graphs</li>
+          <li>Visited array / set</li>
+          <li>Multi-source BFS</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Number of Islands</li>
+          <li>Clone Graph</li>
+          <li>Flood Fill</li>
+          <li>Rotting Oranges (Multi-source BFS)</li>
+          <li>Surrounded Regions</li>
+          <li>Course Schedule (Cycle Detection)</li>
+          <li>Pacific Atlantic Water Flow</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🗺️</span>Graph Algorithms <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Topological Sort — DFS & Kahn's BFS</li>
+          <li>Dijkstra's — shortest path, weighted</li>
+          <li>Bellman-Ford — negative weights</li>
+          <li>Floyd-Warshall — all pairs shortest</li>
+          <li>Prim's MST (min spanning tree)</li>
+          <li>Kruskal's MST (union-find)</li>
+          <li>Union-Find (DSU) with path compression</li>
+          <li>Tarjan's SCC, Bridges & Articulation Points</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Shortest Path in Weighted Graph</li>
+          <li>Network Delay Time (Dijkstra)</li>
+          <li>Redundant Connection (DSU)</li>
+          <li>Making Large Island (DSU)</li>
+          <li>Word Ladder (BFS)</li>
+          <li>Cheapest Flights within K Stops</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🌲</span>Trie <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>TrieNode with children dict + is_end</li>
+          <li>Insert, Search, StartsWith — O(L)</li>
+          <li>Prefix search / autocomplete</li>
+          <li>Longest Common Prefix</li>
+          <li>Trie + DFS for word problems</li>
+          <li>Compressed Trie (Radix tree idea)</li>
+          <li>Bit Trie for XOR problems</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Implement Trie</li>
+          <li>Word Search II (Trie + DFS)</li>
+          <li>Replace Words</li>
+          <li>Maximum XOR of Two Numbers (Bit Trie)</li>
+          <li>Design Search Autocomplete</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="timeline-connector"><span>↓ ↓ ↓</span></div>
+
+  <!-- ─────────────────────────── PHASE 4 ─────────────────────────── -->
+  <div class="phase red-phase">
+    <div class="phase-header">
+      <span class="phase-num l3">PHASE 4</span>
+      <h2 class="phase-title">Dynamic Programming — L3 Extreme</h2>
+      <span class="phase-desc">Week 8–10</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🧩</span>DP Foundations <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Overlapping Subproblems + Optimal Substructure</li>
+          <li>Top-Down (Memoization) — recursion + cache</li>
+          <li>Bottom-Up (Tabulation) — fill dp[] iteratively</li>
+          <li>State identification: what changes per call?</li>
+          <li>State transition (recurrence relation)</li>
+          <li>Space optimization: 2D → 1D → 2 variables</li>
+          <li>Printing the DP solution (backtracking)</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">1️⃣</span>1D DP Patterns <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Fibonacci / Climbing Stairs</li>
+          <li>House Robber I & II</li>
+          <li>Jump Game DP version</li>
+          <li>Longest Increasing Subsequence (LIS)</li>
+          <li>Decode Ways</li>
+          <li>Word Break</li>
+          <li>Coin Change (min coins)</li>
+          <li>Coin Change II (count ways)</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">2️⃣</span>2D DP Patterns <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>0/1 Knapsack</li>
+          <li>Unbounded Knapsack</li>
+          <li>Longest Common Subsequence (LCS)</li>
+          <li>Longest Common Substring</li>
+          <li>Edit Distance (Levenshtein)</li>
+          <li>Minimum Path Sum (Grid)</li>
+          <li>Unique Paths I & II</li>
+          <li>Triangle (min path)</li>
+          <li>Interleaving String</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔲</span>Interval DP <span class="complexity extreme">EXTREME</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>dp[i][j] = answer for range [i..j]</li>
+          <li>Fill by length of interval</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Matrix Chain Multiplication</li>
+          <li>Burst Balloons</li>
+          <li>Strange Printer</li>
+          <li>Palindrome Partitioning II</li>
+          <li>Minimum Cost to Merge Stones</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🎒</span>DP on Subsets <span class="complexity extreme">EXTREME</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Bitmask DP: state = bitmask of chosen elements</li>
+          <li>dp[mask] = best value for this subset</li>
+          <li>Iterate over submasks</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Travelling Salesman Problem (TSP)</li>
+          <li>Partition into K Equal Subsets</li>
+          <li>Minimum Cost to Connect All Points (via bitmask)</li>
+          <li>Shortest Path Visiting All Nodes</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🌳</span>DP on Trees & Graphs <span class="complexity extreme">EXTREME</span></div>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Max Sum of Non-Adjacent Nodes in Tree</li>
+          <li>Diameter of Binary Tree (DP)</li>
+          <li>Binary Tree Cameras</li>
+          <li>Minimum Vertex Cover</li>
+          <li>Longest Path in DAG</li>
+          <li>Minimum Cost to Color Graph</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="icon">🔥</span>
+      <span>DP is the hardest topic and the most heavily tested at L3. Every DP problem = identify state → write recurrence → optimize space. Practice at least 40 DP problems across all patterns. LeetCode DP study plan is gold.</span>
+    </div>
+  </div>
+
+  <div class="timeline-connector"><span>↓ ↓ ↓</span></div>
+
+  <!-- ─────────────────────────── PHASE 5 ─────────────────────────── -->
+  <div class="phase cyan-phase">
+    <div class="phase-header">
+      <span class="phase-num prep">PHASE 5</span>
+      <h2 class="phase-title">Advanced Topics + Infosys-Specific Prep</h2>
+      <span class="phase-desc">Week 10–12</span>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔢</span>Bit Manipulation <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>AND, OR, XOR, NOT, Left/Right shift</li>
+          <li>Set bit: n | (1 &lt;&lt; i)</li>
+          <li>Clear bit: n & ~(1 &lt;&lt; i)</li>
+          <li>Check bit: (n &gt;&gt; i) & 1</li>
+          <li>Toggle bit: n ^ (1 &lt;&lt; i)</li>
+          <li>Count set bits: bin(n).count('1') or Brian Kernighan</li>
+          <li>Power of 2: n & (n-1) == 0</li>
+          <li>XOR tricks: a^a=0, a^0=a</li>
+          <li>Bitmask for subset enumeration</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Single Number I, II, III</li>
+          <li>Counting Bits</li>
+          <li>Reverse Bits</li>
+          <li>Sum of Two Integers (no +)</li>
+          <li>Maximum XOR (Bit Trie)</li>
+          <li>Find Two Non-Repeating Numbers</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📊</span>Segment Tree & BIT <span class="complexity extreme">EXTREME</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Fenwick Tree (BIT): point update, prefix query O(log n)</li>
+          <li>BIT: range sum query, range update</li>
+          <li>Segment Tree: range query + point/range update</li>
+          <li>Lazy Propagation on Segment Tree</li>
+          <li>Segment Tree for range max/min/sum/GCD</li>
+          <li>Merge Sort Tree (for order statistics)</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Range Sum Query — Mutable</li>
+          <li>Count of Smaller Numbers After Self</li>
+          <li>Number of Range Sums</li>
+          <li>Falling Squares</li>
+          <li>Range Min/Max Query</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🔗</span>Disjoint Set Union (DSU) <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Find with path compression</li>
+          <li>Union by rank / size</li>
+          <li>Detecting cycle in undirected graph</li>
+          <li>Connected components dynamically</li>
+          <li>Offline connectivity queries</li>
+          <li>Kruskal MST via DSU</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Number of Connected Components</li>
+          <li>Accounts Merge</li>
+          <li>Redundant Connection</li>
+          <li>Most Stones Removed</li>
+          <li>Making Large Island</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">📐</span>Advanced Sorting & Search <span class="complexity hard">HARD</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Merge Sort for inversion count</li>
+          <li>Quick Select — Kth element O(n) avg</li>
+          <li>Tim Sort internals</li>
+          <li>Ternary Search (unimodal functions)</li>
+          <li>Fractional Cascading</li>
+          <li>Order Statistics Tree (concept)</li>
+        </ul>
+        <div class="section-label">Problems</div>
+        <ul class="problem-list">
+          <li>Count Inversions (Merge Sort)</li>
+          <li>Kth Largest Element (Quick Select)</li>
+          <li>Find Duplicate — Floyd's cycle</li>
+          <li>H-Index</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🏗️</span>OOP + Design Patterns <span class="complexity medium">MEDIUM</span></div>
+        <div class="section-label">Concepts</div>
+        <ul class="concept-list">
+          <li>Classes, objects, __init__, self</li>
+          <li>Inheritance, Polymorphism, Encapsulation</li>
+          <li>Abstract classes, interfaces</li>
+          <li>Singleton, Factory, Observer patterns</li>
+          <li>SOLID principles</li>
+        </ul>
+        <div class="section-label">Design Problems</div>
+        <ul class="problem-list">
+          <li>Design LRU Cache</li>
+          <li>Design Twitter / Feed System</li>
+          <li>Design Parking Lot</li>
+          <li>Design Snake Game</li>
+          <li>Design Hit Counter</li>
+        </ul>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-name"><span class="icon">🎯</span>Infosys L3 Exam Strategy <span class="complexity extreme">EXTREME</span></div>
+        <div class="section-label">What L3 Tests</div>
+        <ul class="concept-list">
+          <li>Typically 3 coding problems in 90–120 mins</li>
+          <li>Problem 1: Array/String/Hashing — solve in &lt;15 min</li>
+          <li>Problem 2: Trees/Graph/DP — moderate, 30–40 min</li>
+          <li>Problem 3: Advanced DP / Graph — hardest, 40–50 min</li>
+          <li>Partial scoring exists — always code edge cases</li>
+          <li>Comment your code for clarity</li>
+        </ul>
+        <div class="section-label">Platform Practice</div>
+        <ul class="problem-list">
+          <li>LeetCode — 150+ problems (NeetCode 150 list)</li>
+          <li>Codeforces — Div 2 A/B/C problems</li>
+          <li>HackerRank — Infosys mock tests</li>
+          <li>InterviewBit — structured paths</li>
+          <li>GeeksForGeeks — Infosys tag</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="icon">🚀</span>
+      <span>Last 2 weeks: do 2 mock timed tests per day. Simulate exam conditions. Review all wrong answers same day. Don't start new topics — revise and solidify what you know. Speed matters as much as correctness at L3.</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer" style="margin-top:60px;">
+    <p>INFOSYS L3 · 21 LPA TARGET · COMPLETE DSA ROADMAP</p>
+    <p style="margin-top:6px; font-size:10px; opacity:0.5;">All phases → 8–12 weeks → consistent 3–4 hrs/day</p>
+  </div>
+
+</div>
+</body>
+</html>
